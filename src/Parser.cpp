@@ -101,7 +101,7 @@ Statement* Parser::parseLet(TokenStream& tokens,
   auto expr = parseExpression(tokens);
 
   // TODO: create a corresponding stmt and return it.
-  return new LetStatement(originLine, varName, expr);
+  return new LetStatement(originLine, expr, varName);
 }
 
 Statement* Parser::parsePrint(TokenStream& tokens,
@@ -190,7 +190,7 @@ Statement* Parser::parseIf(TokenStream& tokens,
   int targetLine = parseLiteral(lineToken);
 
   // TODO: create a corresponding stmt and return it.
-  return new IfStatement(originLine, leftExpr, rightExpr, op, targetLine);
+  return new IfStatement(originLine, leftExpr, op, rightExpr, targetLine);
 }
 
 Statement* Parser::parseRem(TokenStream& tokens,
