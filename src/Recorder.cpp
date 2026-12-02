@@ -2,8 +2,11 @@
 #include <Recorder.hpp>
 #include <iostream>
 void Recorder::add(int line, Statement* stmt) {
+  auto it = lines_.find(line);
+  if (it != lines_.end() && it->second != stmt) {
+    delete it->second;
+  }
   lines_[line] = stmt;
-  return;
 }
 
 void Recorder::remove(int line) {
@@ -25,8 +28,8 @@ bool Recorder::hasLine(int line) const noexcept {
 void Recorder::clear() noexcept {
   for (auto &i : lines_) {
     delete i.second;
-    lines_.erase(i.first);
   }
+  lines_.clear();
 }
 
 void Recorder::printLines() const {
