@@ -15,13 +15,18 @@ void Program::removeStmt(int line) {
 void Program::run() {
   programEnd_ = false;
   programCounter_ = recorder_.nextLine(0);
-  while (!programEnd_ && programCounter_ != -1) {
-    int currentLine = programCounter_;
-    const Statement* stmt = recorder_.get(currentLine);
-
-    programCounter_ = recorder_.nextLine(currentLine);
-    stmt->execute(vars_, *this);
+  try {
+    while (!programEnd_ && programCounter_ != -1) {
+      int currentLine = programCounter_;
+      const Statement* stmt = recorder_.get(currentLine);
+      programCounter_ = recorder_.nextLine(currentLine);
+      stmt->execute(vars_, *this);
+    }
+  } catch (...) {
+    resetAfterRun();
+    throw;
   }
+  resetAfterRun();
 }
 
 void Program::list() const {
