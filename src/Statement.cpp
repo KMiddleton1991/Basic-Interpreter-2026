@@ -51,6 +51,7 @@ void InputStatement::execute(VarState& state, Program& program) const {
   while (true) {
     std::cout << " ? ";
     std::string input;
+    if (!std::getline(std::cin, input)) return;
     std::istringstream in(input);
     int value;
     char rest;
